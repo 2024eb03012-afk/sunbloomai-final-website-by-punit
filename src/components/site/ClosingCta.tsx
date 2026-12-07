@@ -1,4 +1,5 @@
 import { ButtonLink } from "./Button";
+import { DotWave } from "./DotWave";
 import { Eyebrow } from "./Section";
 
 /** End-of-page call to action. Solid graphite with a single orbital hairline. */
@@ -16,7 +17,8 @@ export function ClosingCta({
   href?: string;
 }) {
   return (
-    <section className="relative isolate overflow-hidden border-t border-line bg-graphite">
+    <section className="relative isolate overflow-hidden border-t border-white/[0.09] bg-[#0a0a0b]">
+      <DotWave peaks={[{ at: 0.5, height: 0.22, width: 0.5 }]} className="h-[45%]" />
       <svg
         aria-hidden="true"
         className="pointer-events-none absolute -right-[18%] top-1/2 -z-10 h-[150%] w-auto -translate-y-1/2 text-white/[0.07] md:-right-[8%]"

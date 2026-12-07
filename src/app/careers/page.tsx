@@ -35,12 +35,12 @@ export default function CareersPage() {
       title="Build the infrastructure behind real-world AI."
       intro="Two ways to work with Sunbloom AI: as a contributor on data projects, or as part of the team."
     >
-      <section className="border-t border-line bg-ink">
-        <div className="shell grid md:grid-cols-2">
+      <section className="border-t border-white/[0.09] bg-[#0a0a0b]">
+        <div className="shell grid gap-5 py-16 md:grid-cols-2 md:py-24">
           {paths.map((p, i) => (
             <div
               key={p.title}
-              className={`reveal border-b border-line py-16 md:border-b-0 md:py-24 ${i === 0 ? "md:pr-14 lg:pr-20" : "md:border-l md:pl-14 lg:pl-20"}`}
+              className="reveal glass-card glass-hover flex flex-col items-start p-8 md:p-12"
             >
               <Index>{`0${i + 1}`}</Index>
               <h2 className="font-display text-display-sm mt-6">{p.title}</h2>

@@ -57,9 +57,9 @@ export default function ResearchPage() {
               What we write about.
             </h2>
           </div>
-          <ul className="grid gap-x-12 sm:grid-cols-2 lg:col-span-7 lg:col-start-6">
+          <ul className="grid gap-4 sm:grid-cols-2 lg:col-span-7 lg:col-start-6">
             {topics.map((t, i) => (
-              <li key={t.name} className="reveal border-t border-line pb-10 pt-6">
+              <li key={t.name} className="reveal glass-card glass-hover p-7">
                 <Index>{String(i + 1).padStart(2, "0")}</Index>
                 <h3 className="font-display mt-4 text-[1.45rem] leading-snug">{t.name}</h3>
                 <p className="mt-2 text-[0.95rem] leading-relaxed text-mute">{t.text}</p>

@@ -89,9 +89,9 @@ export default function EvaluationPage() {
             </div>
           </div>
 
-          <ol className="lg:col-span-6 lg:col-start-7">
+          <ol className="grid gap-4 lg:col-span-6 lg:col-start-7">
             {capabilities.map((c, i) => (
-              <li key={c.title} className="reveal group grid grid-cols-[3rem_1fr] border-t border-line py-8 last:border-b">
+              <li key={c.title} className="reveal glass-card glass-hover group grid grid-cols-[3rem_1fr] p-7">
                 <Index className="pt-2">{String(i + 1).padStart(2, "0")}</Index>
                 <div>
                   <h3 className="font-display text-[1.6rem] leading-tight">{c.title}</h3>

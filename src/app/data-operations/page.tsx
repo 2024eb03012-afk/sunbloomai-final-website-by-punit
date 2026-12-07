@@ -103,19 +103,19 @@ export default function DataOperationsPage() {
           </p>
         </div>
 
-        <ul className="mt-20 grid border-l border-t border-line sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-20 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {capabilities.map((c, i) => (
             <li
               key={c.title}
-              className="reveal group flex flex-col border-b border-r border-line p-8 transition-colors duration-500 hover:bg-coal md:p-10 xl:p-12"
+              className="reveal glass-card glass-hover group flex flex-col p-7 md:p-8 xl:p-9"
             >
               <div className="flex items-start justify-between">
-                <c.icon aria-hidden="true" strokeWidth={1} className="h-9 w-9 text-white" />
+                <c.icon aria-hidden="true" strokeWidth={1.25} className="icon-glow h-8 w-8 text-white" />
                 <Index>{String(i + 1).padStart(2, "0")}</Index>
               </div>
-              <h3 className="font-display mt-12 text-[1.65rem] leading-tight">{c.title}</h3>
+              <h3 className="font-display mt-9 text-[1.5rem] leading-tight">{c.title}</h3>
               <p className="mt-3 text-[0.975rem] leading-relaxed text-mute">{c.text}</p>
-              <ul className="mt-8 space-y-2.5 border-t border-line pt-6 text-sm text-soft">
+              <ul className="mt-7 space-y-2.5 border-t border-white/10 pt-5 text-sm text-soft">
                 {c.scope.map((s) => (
                   <li key={s} className="flex items-center gap-3">
                     <span aria-hidden="true" className="h-px w-3 bg-mute" />

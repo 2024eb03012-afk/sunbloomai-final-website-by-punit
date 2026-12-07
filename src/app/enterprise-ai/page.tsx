@@ -1,5 +1,4 @@
 import { Bot, Boxes, Cable, Mic, Workflow } from "lucide-react";
-import ElevenLabsConvAI from "@/components/ElevenLabsConvAI";
 import { PageHero } from "@/components/site/PageHero";
 import { ButtonLink } from "@/components/site/Button";
 import { ClosingCta } from "@/components/site/ClosingCta";
@@ -112,11 +111,11 @@ export default function EnterpriseAIPage() {
           </h2>
         </div>
 
-        <div className="mt-20 grid border-t border-line lg:grid-cols-12">
+        <div className="mt-20 grid gap-5 lg:grid-cols-12">
           {/* Featured: voice */}
-          <article className="reveal border-b border-line py-12 lg:col-span-5 lg:border-b-0 lg:border-r lg:py-16 lg:pr-14">
+          <article className="reveal glass-card glass-hover p-8 lg:col-span-5 lg:p-10">
             <div className="flex items-start justify-between">
-              <Mic aria-hidden="true" strokeWidth={1} className="h-10 w-10 text-white" />
+              <Mic aria-hidden="true" strokeWidth={1.25} className="icon-glow h-9 w-9 text-white" />
               <Index>01</Index>
             </div>
             <h3 className="font-display text-display-sm mt-14 !text-[2.4rem]">{voice.title}</h3>
@@ -134,19 +133,14 @@ export default function EnterpriseAIPage() {
           </article>
 
           {/* The rest */}
-          <div className="grid sm:grid-cols-2 lg:col-span-7">
+          <div className="grid gap-5 sm:grid-cols-2 lg:col-span-7">
             {capabilities.map((c, i) => (
               <article
                 key={c.title}
-                className={cn(
-                  "reveal border-b border-line py-12 sm:px-0 lg:px-12 lg:py-16",
-                  i % 2 === 1 && "sm:border-l sm:pl-10",
-                  i % 2 === 0 && "sm:pr-10",
-                  i >= 2 && "lg:border-b-0",
-                )}
+                className="reveal glass-card glass-hover p-7 lg:p-8"
               >
                 <div className="flex items-start justify-between">
-                  <c.icon aria-hidden="true" strokeWidth={1} className="h-8 w-8 text-white" />
+                  <c.icon aria-hidden="true" strokeWidth={1.25} className="icon-glow h-8 w-8 text-white" />
                   <Index>{String(i + 2).padStart(2, "0")}</Index>
                 </div>
                 <h3 className="font-display mt-10 text-[1.55rem] leading-tight">{c.title}</h3>
@@ -159,7 +153,7 @@ export default function EnterpriseAIPage() {
       </Section>
 
       {/* ---------- Statement ---------- */}
-      <section className="border-t border-line bg-graphite">
+      <section className="border-t border-white/[0.09] bg-[#0a0a0b]">
         <div className="shell grid gap-10 py-24 md:py-32 lg:grid-cols-12">
           <p className="reveal font-display text-display-md lg:col-span-8">
             Not chatbots. <span className="text-mute">Operational systems that integrate with your infrastructure and
@@ -233,8 +227,6 @@ export default function EnterpriseAIPage() {
         href="/contact?type=enterprise-ai-agents"
       />
 
-      {/* Live Sunbloom voice agent (existing ElevenLabs integration) */}
-      <ElevenLabsConvAI />
     </>
   );
 }

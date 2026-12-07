@@ -56,16 +56,16 @@ export default function CompanyPage() {
       />
 
       {/* ---------- Mission / Vision ---------- */}
-      <section aria-label="Mission and vision" className="border-t border-line bg-ink">
-        <div className="shell grid md:grid-cols-2">
-          <div className="reveal border-b border-line py-20 md:border-b-0 md:border-r md:py-28 md:pr-14 lg:pr-20">
+      <section aria-label="Mission and vision" className="border-t border-white/[0.09] bg-[#0a0a0b]">
+        <div className="shell grid gap-5 py-20 md:grid-cols-2 md:py-28">
+          <div className="reveal glass-card p-8 md:p-12">
             <Eyebrow>Our mission</Eyebrow>
             <p className="font-display text-display-sm mt-10 !text-[clamp(1.6rem,2.6vw,2.5rem)] text-white">
               To build reliable, scalable and real-world AI infrastructure for enterprises and AI innovators across the
               globe.
             </p>
           </div>
-          <div className="reveal py-20 md:py-28 md:pl-14 lg:pl-20">
+          <div className="reveal glass-card p-8 md:p-12">
             <Eyebrow>Our vision</Eyebrow>
             <p className="font-display text-display-sm mt-10 !text-[clamp(1.6rem,2.6vw,2.5rem)] text-white">
               To become a trusted infrastructure partner for organisations building and deploying intelligent systems.
@@ -96,9 +96,9 @@ export default function CompanyPage() {
           </div>
         </div>
 
-        <ol className="mt-20 grid border-t border-line md:grid-cols-3">
-          {pillars.map((p, i) => (
-            <li key={p.href} className={`reveal border-b border-line py-10 md:border-b-0 md:pr-10 ${i > 0 ? "md:border-l md:pl-10" : ""}`}>
+        <ol className="mt-20 grid gap-5 md:grid-cols-3">
+          {pillars.map((p) => (
+            <li key={p.href} className="reveal glass-card glass-hover p-7">
               <Index>{p.index}</Index>
               <h3 className="font-display mt-4 text-[1.5rem] leading-tight">{p.title}</h3>
               <p className="mt-3 text-[0.95rem] leading-relaxed text-mute">{p.summary}</p>
@@ -118,11 +118,11 @@ export default function CompanyPage() {
             How we work.
           </h2>
         </div>
-        <ol className="mt-16">
+        <ol className="mt-16 grid gap-4">
           {principles.map((p, i) => (
             <li
               key={p.title}
-              className="reveal grid gap-4 border-t border-line py-10 last:border-b md:grid-cols-12 md:items-baseline md:gap-8"
+              className="reveal glass-card glass-hover grid gap-4 p-7 md:grid-cols-12 md:items-baseline md:gap-8 md:p-9"
             >
               <Index className="md:col-span-1">{String(i + 1).padStart(2, "0")}</Index>
               <h3 className="font-display text-[1.9rem] leading-tight md:col-span-5 md:text-[2.4rem]">{p.title}</h3>
@@ -144,7 +144,7 @@ export default function CompanyPage() {
           <ul className="grid grid-cols-2 gap-5 sm:gap-10 lg:col-span-7 lg:col-start-6">
             {leadership.map((person) => (
               <li key={person.name} className="reveal">
-                <div className="relative aspect-[4/5] overflow-hidden bg-charcoal">
+                <div className="glass-card relative aspect-[4/5] overflow-hidden rounded-[14px]">
                   <Image
                     src={person.image}
                     alt={`Portrait of ${person.name}`}

@@ -1,14 +1,27 @@
+import { DotWave } from "./DotWave";
 import { cn } from "@/lib/utils";
 
 type Tone = "ink" | "coal" | "graphite";
 
+type Peak = { at: number; height: number; width?: number };
+
+/** Every band sits on the same near-black; tone is kept for call-site compatibility. */
 const toneClass: Record<Tone, string> = {
-  ink: "bg-ink",
-  coal: "bg-coal",
-  graphite: "bg-graphite",
+  ink: "bg-[#0a0a0b]",
+  coal: "bg-[#0a0a0b]",
+  graphite: "bg-[#0c0c0d]",
 };
 
-/** Solid-background content section with a hairline top border. */
+const DEFAULT_WAVE: Peak[] = [
+  { at: 0.06, height: 0.32, width: 0.18 },
+  { at: 0.95, height: 0.38, width: 0.2 },
+];
+
+/**
+ * Content band: hairline top border and, by default, a dotted particle wave
+ * rolling along the bottom edge. Pass `wave={false}` to omit it or a list of
+ * peaks to reshape it.
+ */
 export function Section({
   id,
   tone = "ink",
@@ -17,6 +30,7 @@ export function Section({
   children,
   bordered = true,
   labelledBy,
+  wave = true,
 }: {
   id?: string;
   tone?: Tone;
@@ -25,13 +39,20 @@ export function Section({
   children: React.ReactNode;
   bordered?: boolean;
   labelledBy?: string;
+  wave?: boolean | Peak[];
 }) {
   return (
     <section
       id={id}
       aria-labelledby={labelledBy}
-      className={cn(toneClass[tone], bordered && "border-t border-line", className)}
+      className={cn(
+        "relative isolate overflow-hidden",
+        toneClass[tone],
+        bordered && "border-t border-white/[0.09]",
+        className,
+      )}
     >
+      {wave ? <DotWave peaks={wave === true ? DEFAULT_WAVE : wave} className="h-[34%] max-h-[22rem]" /> : null}
       <div className={cn("shell py-24 md:py-32 lg:py-36", innerClassName)}>{children}</div>
     </section>
   );
