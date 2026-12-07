@@ -3,25 +3,28 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowRight, ChevronDown } from "lucide-react";
-import { Logo } from "./Logo";
+import { ArrowRight, ChevronDown, ChevronRight } from "lucide-react";
+import { BloomMark, Logo } from "./Logo";
 import { ButtonLink } from "./Button";
-import { pillars, primaryNav } from "@/lib/site";
+import { pillars, primaryNav, site } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 function isActive(pathname: string, href: string) {
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
+/**
+ * Desktop: on the homepage at rest the logo sits top left and the CTA top right; once the
+ * page scrolls (and on every other page) the navigation appears as a single
+ * centred pill. Below xl: logo + menu toggle.
+ */
 export function SiteHeader() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [solutionsOpen, setSolutionsOpen] = useState(false);
-  const solutionsRef = useRef<HTMLLIElement>(null);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  // Solid background once the page scrolls past the top.
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
     onScroll();
@@ -53,7 +56,7 @@ export function SiteHeader() {
       }
     };
     const onClick = (e: MouseEvent) => {
-      if (solutionsRef.current && !solutionsRef.current.contains(e.target as Node)) setSolutionsOpen(false);
+      if (!(e.target as Element).closest?.("[data-solutions]")) setSolutionsOpen(false);
     };
     document.addEventListener("keydown", onKey);
     document.addEventListener("mousedown", onClick);
@@ -71,140 +74,183 @@ export function SiteHeader() {
     closeTimer.current = setTimeout(() => setSolutionsOpen(false), 140);
   };
 
-  const solid = scrolled || menuOpen || solutionsOpen;
+  const stacked = pathname === "/" && !scrolled;
+  const mobileSolid = scrolled || menuOpen;
+
+  const solutions = (placement: "below") => (
+    <li data-solutions className="relative" onMouseEnter={openSolutions} onMouseLeave={scheduleCloseSolutions}>
+      <button
+        type="button"
+        aria-expanded={solutionsOpen}
+        aria-controls={`solutions-menu-${placement}`}
+        // Mouse users already opened it on hover, so a click keeps it open;
+        // keyboard activation (detail === 0) toggles.
+        onClick={(e) => (e.detail === 0 ? setSolutionsOpen((v) => !v) : openSolutions())}
+        className="flex items-center gap-1 text-white/90 transition-colors hover:text-white"
+      >
+        Solutions
+        <ChevronDown
+          aria-hidden="true"
+          strokeWidth={1.5}
+          className={cn("h-3.5 w-3.5 transition-transform duration-300", solutionsOpen && "rotate-180")}
+        />
+      </button>
+      <div
+        id={`solutions-menu-${placement}`}
+        className={cn(
+          "absolute z-10 w-[min(780px,70vw)] transition-[opacity,transform] duration-300",
+          "left-1/2 top-full -translate-x-1/2 pt-5",
+          solutionsOpen ? "visible opacity-100" : "invisible opacity-0",
+        )}
+      >
+        <div className="grid grid-cols-3 overflow-hidden rounded-xl border border-white/10 bg-[#111112]/95 font-sans backdrop-blur-md">
+          {pillars.map((p, i) => (
+            <Link
+              key={p.href}
+              href={p.href}
+              className={cn(
+                "group/item flex flex-col gap-3 p-7 transition-colors hover:bg-white/[0.04]",
+                i > 0 && "border-l border-white/10",
+              )}
+            >
+              <span className="text-xs tabular-nums tracking-[0.12em] text-mute">{p.index}</span>
+              <span className="font-display text-[1.35rem] leading-tight text-white">{p.title}</span>
+              <span className="text-sm leading-relaxed text-mute">{p.summary}</span>
+              <span className="mt-2 inline-flex items-center gap-2 text-[0.8125rem] text-white/80 group-hover/item:text-white">
+                Explore
+                <ArrowRight
+                  aria-hidden="true"
+                  strokeWidth={1.5}
+                  className="h-3.5 w-3.5 transition-transform group-hover/item:translate-x-0.5"
+                />
+              </span>
+            </Link>
+          ))}
+        </div>
+      </div>
+    </li>
+  );
+
+  const links = primaryNav.map((item) => {
+    const active = isActive(pathname, item.href);
+    return (
+      <li key={item.href}>
+        <Link
+          href={item.href}
+          aria-current={active ? "page" : undefined}
+          className={cn("transition-colors", active ? "text-white" : "text-white/80 hover:text-white")}
+        >
+          {item.label}
+        </Link>
+      </li>
+    );
+  });
 
   return (
     <>
-    <header
-      className={cn(
-        "fixed inset-x-0 top-0 z-50 border-b transition-[background-color,border-color,backdrop-filter] duration-500",
-        solid ? "border-line bg-ink/90 backdrop-blur-md" : "border-transparent bg-transparent",
-      )}
-    >
-      <a
-        href="#main"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:bg-bone focus:px-4 focus:py-2 focus:text-sm focus:text-ink"
-      >
-        Skip to content
-      </a>
+      <header className="site-header fixed inset-x-0 top-0 z-50 font-geo transition-[opacity,visibility] duration-700">
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:bg-bone focus:px-4 focus:py-2 focus:text-sm focus:text-ink"
+        >
+          Skip to content
+        </a>
 
-      <div className="shell flex h-[var(--header-h)] items-center justify-between gap-8">
-        <Logo />
-
-        {/* Desktop navigation */}
-        <nav aria-label="Primary" className="hidden xl:block">
-          <ul className="flex items-center gap-10 text-[0.9375rem] text-white">
-            <li
-              ref={solutionsRef}
-              className="relative"
-              onMouseEnter={openSolutions}
-              onMouseLeave={scheduleCloseSolutions}
+        {/* Desktop, at rest on the homepage: logo top left, CTA top right */}
+        <div
+          className={cn(
+            "absolute inset-x-0 top-0 hidden items-center justify-between px-7 pt-5 transition-[opacity,visibility,translate] duration-500 xl:flex",
+            stacked ? "visible opacity-100" : "invisible -translate-y-2 opacity-0",
+          )}
+        >
+          <Logo />
+          <div>
+            <a
+              href={site.bookingUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group inline-flex items-center gap-3 rounded-lg bg-[#ececee] py-1 pl-3.5 pr-1 text-[0.9375rem] font-medium text-[#111] transition-colors hover:bg-white"
             >
+              Book a Call
+              <span className="grid h-8 w-8 place-items-center rounded-md bg-[#161618] text-white">
+                <ChevronRight
+                  aria-hidden="true"
+                  strokeWidth={1.75}
+                  className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
+                />
+              </span>
+            </a>
+          </div>
+        </div>
+
+        {/* Desktop, scrolled or on inner pages: centred pill */}
+        <div
+          className={cn(
+            "absolute inset-x-0 top-3 hidden justify-center transition-[opacity,visibility,translate] duration-500 xl:flex",
+            stacked ? "invisible translate-y-1 opacity-0" : "visible opacity-100",
+          )}
+        >
+          <div className="flex items-center gap-7 rounded-xl border border-white/10 bg-[#0d0d0e]/85 py-1.5 pl-3.5 pr-1.5 backdrop-blur-md">
+            <Link href="/" aria-label="Sunbloom AI — home" className="text-white">
+              <BloomMark className="h-6 w-6" />
+            </Link>
+            <nav aria-label="Primary (compact)">
+              <ul className="flex items-center gap-6 text-[0.875rem]">
+                {solutions("below")}
+                {links}
+              </ul>
+            </nav>
+            <a
+              href={site.bookingUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-lg bg-[#ececee] px-3.5 py-1.5 text-[0.875rem] font-medium text-[#111] transition-colors hover:bg-white"
+            >
+              Book a Call
+            </a>
+          </div>
+        </div>
+
+        {/* Below xl */}
+        <div
+          className={cn(
+            "border-b transition-[background-color,border-color] duration-500 xl:hidden",
+            mobileSolid ? "border-line bg-ink/90 backdrop-blur-md" : "border-transparent bg-transparent",
+          )}
+        >
+          <div className="shell flex h-[var(--header-h)] items-center justify-between gap-8">
+            <Logo />
+            <div className="flex items-center gap-3">
+              <ButtonLink href={site.bookingUrl} size="sm" arrow={false} className="hidden rounded-lg md:inline-flex">
+                Book a Call
+              </ButtonLink>
               <button
                 type="button"
-                aria-expanded={solutionsOpen}
-                aria-controls="solutions-menu"
-                // Mouse users already opened it on hover, so a click keeps it open;
-                // keyboard activation (detail === 0) toggles.
-                onClick={(e) => (e.detail === 0 ? setSolutionsOpen((v) => !v) : openSolutions())}
-                className="group flex items-center gap-1.5 py-2 text-white/90 transition-colors hover:text-white"
+                aria-expanded={menuOpen}
+                aria-controls="mobile-menu"
+                aria-label={menuOpen ? "Close menu" : "Open menu"}
+                onClick={() => setMenuOpen((v) => !v)}
+                className="relative -mr-2 flex h-11 w-11 items-center justify-center"
               >
-                Solutions
-                <ChevronDown
+                <span
                   aria-hidden="true"
-                  strokeWidth={1.5}
-                  className={cn("h-3.5 w-3.5 transition-transform duration-300", solutionsOpen && "rotate-180")}
+                  className={cn(
+                    "absolute h-px w-6 bg-white transition-transform duration-300",
+                    menuOpen ? "rotate-45" : "-translate-y-[4px]",
+                  )}
+                />
+                <span
+                  aria-hidden="true"
+                  className={cn(
+                    "absolute h-px w-6 bg-white transition-transform duration-300",
+                    menuOpen ? "-rotate-45" : "translate-y-[4px]",
+                  )}
                 />
               </button>
-
-              <div
-                id="solutions-menu"
-                className={cn(
-                  "absolute -left-7 top-full w-[min(780px,80vw)] pt-5 transition-[opacity,transform] duration-300",
-                  solutionsOpen ? "visible translate-y-0 opacity-100" : "invisible -translate-y-1 opacity-0",
-                )}
-              >
-                <div className="grid grid-cols-3 border border-line bg-graphite">
-                  {pillars.map((p, i) => (
-                    <Link
-                      key={p.href}
-                      href={p.href}
-                      className={cn(
-                        "group/item flex flex-col gap-3 p-7 transition-colors hover:bg-charcoal",
-                        i > 0 && "border-l border-line",
-                      )}
-                    >
-                      <span className="text-xs tabular-nums tracking-[0.12em] text-mute">{p.index}</span>
-                      <span className="font-display text-[1.35rem] leading-tight text-white">{p.title}</span>
-                      <span className="text-sm leading-relaxed text-mute">{p.summary}</span>
-                      <span className="mt-2 inline-flex items-center gap-2 text-[0.8125rem] text-white/80 group-hover/item:text-white">
-                        Explore
-                        <ArrowRight
-                          aria-hidden="true"
-                          strokeWidth={1.5}
-                          className="h-3.5 w-3.5 transition-transform group-hover/item:translate-x-0.5"
-                        />
-                      </span>
-                    </Link>
-                  ))}
-                </div>
-              </div>
-            </li>
-            {primaryNav.map((item) => {
-              const active = isActive(pathname, item.href);
-              return (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    aria-current={active ? "page" : undefined}
-                    className={cn(
-                      "relative py-2 transition-colors after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-left after:bg-white after:transition-transform after:duration-500",
-                      active
-                        ? "text-white after:scale-x-100"
-                        : "text-white/90 after:scale-x-0 hover:text-white hover:after:scale-x-100",
-                    )}
-                  >
-                    {item.label}
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-        </nav>
-
-        <div className="flex items-center gap-3">
-          <ButtonLink href="/contact" size="sm" className="hidden md:inline-flex">
-            Talk to our team
-          </ButtonLink>
-
-          {/* Mobile menu toggle */}
-          <button
-            type="button"
-            aria-expanded={menuOpen}
-            aria-controls="mobile-menu"
-            aria-label={menuOpen ? "Close menu" : "Open menu"}
-            onClick={() => setMenuOpen((v) => !v)}
-            className="relative -mr-2 flex h-11 w-11 items-center justify-center xl:hidden"
-          >
-            <span
-              aria-hidden="true"
-              className={cn(
-                "absolute h-px w-6 bg-white transition-transform duration-300",
-                menuOpen ? "rotate-45" : "-translate-y-[4px]",
-              )}
-            />
-            <span
-              aria-hidden="true"
-              className={cn(
-                "absolute h-px w-6 bg-white transition-transform duration-300",
-                menuOpen ? "-rotate-45" : "translate-y-[4px]",
-              )}
-            />
-          </button>
+            </div>
+          </div>
         </div>
-      </div>
-
-    </header>
+      </header>
 
       {/* Mobile menu */}
       <div

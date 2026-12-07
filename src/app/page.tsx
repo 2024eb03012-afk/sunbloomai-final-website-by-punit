@@ -89,7 +89,7 @@ export default function Home() {
       <HomeHero />
 
       {/* ---------------- Capabilities ---------------- */}
-      <section id="capabilities" aria-labelledby="capabilities-title" className="border-t border-line bg-ink">
+      <section id="capabilities" aria-labelledby="capabilities-title" className="bg-ink">
         <div className="shell grid lg:grid-cols-12">
           <div className="reveal py-20 pr-8 md:py-24 lg:col-span-4 lg:py-28">
             <Eyebrow>Our capabilities</Eyebrow>

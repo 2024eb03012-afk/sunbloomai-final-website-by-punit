@@ -1,13 +1,20 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Newsreader } from "next/font/google";
+import { Inter, Newsreader, Outfit } from "next/font/google";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { site } from "@/lib/site";
+import { HERO_INTRO_SCRIPT } from "@/components/home/heroIntro";
 
 import "./globals.css";
 
 const inter = Inter({
   variable: "--font-inter",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+const outfit = Outfit({
+  variable: "--font-outfit",
   subsets: ["latin"],
   display: "swap",
 });
@@ -79,7 +86,11 @@ const organizationJsonLd = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${newsreader.variable}`}>
+    // suppressHydrationWarning: the intro script below adds classes to <html> before hydration.
+    <html lang="en" className={`${inter.variable} ${newsreader.variable} ${outfit.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: HERO_INTRO_SCRIPT }} />
+      </head>
       <body className="min-h-screen bg-ink font-sans antialiased">
         <script
           type="application/ld+json"
